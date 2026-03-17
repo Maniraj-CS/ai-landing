@@ -18,7 +18,7 @@ export const Header = () => {
             <a href="#" className="text-white/70 hover:text-white transition-colors">Careers</a>
          </div>
          <div className="flex gap-4 ">
-            <Button children="Join Waitlist"></Button>
+            <Button>Join Waitlist</Button>
            <button className="md:hidden">
              <Menu className="h-8 w-8" />
            </button>

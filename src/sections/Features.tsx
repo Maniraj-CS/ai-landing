@@ -80,7 +80,7 @@ const FeatureTab = (
     }
     animate(xPercentage, [0, 100, 100, 0, 0], objectOptions)
     animate(yPercentage, [0, 0, 100, 100, 0], objectOptions)
-  }, [ props.selected ])
+  }, [ props.selected, xPercentage, yPercentage ])
   const handleTabeHover = () => {
     if (dotLotiRef.current === null) return;
     dotLotiRef.current.seek(0)

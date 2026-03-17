@@ -37,7 +37,7 @@ export const Testimonials = () => {
     <div className="container">
       <h1 className="text-center text-5xl md:text-6xl tracking-tighter font-medium">Beyond Expectations.</h1>
         <p className="text-center text-lg md:text-xl tracking-tight  text-white/50 mt-6 max-w-sm mx-auto ">
-        Our revolutionary AI SEO tools have transformed our clients' strategies.
+        Our revolutionary AI SEO tools have transformed our clients&apos; strategies.
         </p>
         <div className="flex mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)]">
       <motion.div

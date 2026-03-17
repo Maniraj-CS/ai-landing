@@ -2,18 +2,18 @@ import Button from "@/components/Button";
 import starBg from "@/assets/stars.png"
 import grdiLineBg from "@/assets/grid-lines.png"
 import { motion, useMotionTemplate, useMotionValue, useScroll, useTransform } from "framer-motion";
-import React, { RefObject, useEffect, useTransition } from "react";
+import React, { RefObject, useCallback, useEffect, useTransition } from "react";
 
 const useRelativeMousePostion = (to : RefObject<HTMLElement>) => {
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
 
-  const upadeMouseMove = ( event : MouseEvent) => {
+  const upadeMouseMove = useCallback(( event : MouseEvent) => {
      if(!to.current) return;
      const { top , left } = to.current.getBoundingClientRect()
       mouseX.set(event.x - left)
       mouseY.set(event.y - top)
-  }
+  }, [to, mouseX, mouseY])
 
   useEffect(() => {
     
@@ -22,9 +22,8 @@ const useRelativeMousePostion = (to : RefObject<HTMLElement>) => {
     return () => {
       window.removeEventListener("mousemove", upadeMouseMove)
     }
-  },[])
+  },[upadeMouseMove])
   return [mouseX , mouseY]
-
 }
 
 
